@@ -1,0 +1,17 @@
+<h1>Your Orders</h1>
+
+<% @orders.each do |order| %>
+  <div class="order">
+    <h2>
+      Order placed on <%= order.order_date.strftime("%d %b %Y") %>
+    </h2>
+
+    <p>
+      Total: £<%= order.total %>
+    </p>
+
+    <p>
+      <%= link_to "View Order", order_path(order.id) %>
+    </p>
+  </div>
+<% end %>

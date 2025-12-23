@@ -1,0 +1,38 @@
+<h1>Order <%= @order.id %></h1>
+
+<p>
+  Placed on <%= @order.order_date.strftime("%d %b %Y") %>
+</p>
+
+<h2>Shipping Address</h2>
+<p>
+  <%= @order.ship_to_address["street"] %><br>
+  <%= @order.ship_to_address["city"] %>, <%= @order.ship_to_address["state"] %><br>
+  <%= @order.ship_to_address["country"] %> <%= @order.ship_to_address["zipcode"] %>
+</p>
+
+<h2>Items</h2>
+
+<table>
+  <thead>
+  <tr>
+    <th>Product</th>
+    <th>Unit Price</th>
+    <th>Units</th>
+    <th>Subtotal</th>
+  </tr>
+  </thead>
+
+  <tbody>
+  <% @order.items.each do |item| %>
+    <tr>
+      <td><%= item.product_name %></td>
+      <td>£<%= item.unit_price %></td>
+      <td><%= item.units %></td>
+      <td>£<%= item.subtotal %></td>
+    </tr>
+  <% end %>
+  </tbody>
+</table>
+
+<h3>Total: £<%= @order.total %></h3>
