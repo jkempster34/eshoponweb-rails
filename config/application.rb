@@ -15,12 +15,14 @@ module EShop
     # not contain `.rb` files, or that should not be reloaded or eager loaded.
     # Common ones are `templates`, `generators`, or `middleware`, for example.
     config.autoload_lib(ignore: %w[assets tasks])
-    config.autoload_paths << Rails.root.join("app/infrastructure/persistence_models")
-    config.autoload_paths << Rails.root.join("app/infrastructure/repositories")
-    config.autoload_paths << Rails.root.join("app/infrastructure/mappers")
+    config.autoload_paths << Rails.root.join("infrastructure")
+    config.autoload_paths << Rails.root.join("infrastructure/persistence_models")
+    config.autoload_paths << Rails.root.join("infrastructure/repositories")
+    config.autoload_paths << Rails.root.join("infrastructure/mappers")
 
-    config.autoload_paths << Rails.root.join("app/application_core/entities")
-    config.autoload_paths << Rails.root.join("app/application_core/services")
+    config.autoload_paths << Rails.root.join("application_core")
+    config.autoload_paths << Rails.root.join("application_core/entities")
+    config.autoload_paths << Rails.root.join("application_core/services")
 
     # Configuration for the application, engines, and railties goes here.
     #
