@@ -1,6 +1,7 @@
 class CheckoutsController < ApplicationController
   def new
-    @basket = BasketRepository.new.find(params[:basket_id])
+    repo = Container.resolve(Basket::BasketRepository)
+    @basket = repo.find(params[:basket_id])
 
     @shipping_address = {
       street: "123 Market Street",
@@ -13,8 +14,8 @@ class CheckoutsController < ApplicationController
 
   def create
     service = OrderService.new(
-      order_repository: OrderRepository.new,
-      basket_repository: BasketRepository.new
+      order_repository:  Container.resolve(Orders::OrderRepository),
+      basket_repository: Container.resolve(Basket::BasketRepository)
     )
 
     order = service.create_order_from_basket(

@@ -1,4 +1,4 @@
-class BasketRepository < GenericRepository
+class BasketRepositoryImplementation < Basket::BasketRepository
   def find(id)
     record = BasketRecord.includes(:basket_items).find_by(id: id)
     return nil unless record

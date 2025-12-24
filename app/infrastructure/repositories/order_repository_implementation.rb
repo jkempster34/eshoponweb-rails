@@ -1,7 +1,7 @@
 # This is the infrastructure implementation of the domain interface
 # It uses ActiveRecord to satisfy the domain repository interface.
 # Inheriting from the domain repo is one way to mock proper typed interfaces
-class OrderRepository < Orders::OrderRepository
+class OrderRepositoryImplementation < Orders::OrderRepository
   def find_with_items(id)
     record = OrderRecord
       .includes(:order_items)

@@ -1,5 +1,7 @@
 class BasketsController < ApplicationController
   def show
-    @basket = BasketRepository.new.last
+    repo = Container.resolve(Basket::BasketRepository)
+
+    @basket = repo.last
   end
 end
