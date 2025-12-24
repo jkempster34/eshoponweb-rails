@@ -3,6 +3,8 @@ user = UserRecord.find_or_create_by!(
   email: "buyer@example.com"
 )
 
+## Order - i.e. previous order
+
 order1 = OrderRecord.create!(
   buyer_id: user.id,
   order_date: Time.now - 3.days,
@@ -46,4 +48,26 @@ OrderItemRecord.create!(
   product_name: "USB-C Cable",
   unit_price: 10.00,
   units: 3
+)
+
+## Basket - i.e. what the user is about to buy now
+
+basket = BasketRecord.create!(
+  buyer_id: user.id
+)
+
+BasketItemRecord.create!(
+  basket_id: basket.id,
+  product_id: 101,
+  product_name: "Wireless Mouse",
+  unit_price: 25.00,
+  quantity: 1
+)
+
+BasketItemRecord.create!(
+  basket_id: basket.id,
+  product_id: 202,
+  product_name: "Keyboard",
+  unit_price: 45.00,
+  quantity: 1
 )

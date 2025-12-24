@@ -1,0 +1,38 @@
+<h1>Checkout</h1>
+
+<p>Your basket contains <%= @basket.items.count %> items.</p>
+
+<%= form_with url: checkout_path, method: :post do |f| %>
+  <%= hidden_field_tag :basket_id, @basket.id %>
+
+  <fieldset>
+    <legend>Shipping Address</legend>
+
+    <div>
+      <%= label_tag "checkout_shipping_address_street", "Street" %>
+      <%= text_field_tag "checkout[shipping_address][street]", @shipping_address[:street] %>
+    </div>
+
+    <div>
+      <%= label_tag "checkout_shipping_address_city", "City" %>
+      <%= text_field_tag "checkout[shipping_address][city]", @shipping_address[:city] %>
+    </div>
+
+    <div>
+      <%= label_tag "checkout_shipping_address_state", "State" %>
+      <%= text_field_tag "checkout[shipping_address][state]", @shipping_address[:state] %>
+    </div>
+
+    <div>
+      <%= label_tag "checkout_shipping_address_country", "Country" %>
+      <%= text_field_tag "checkout[shipping_address][country]", @shipping_address[:country] %>
+    </div>
+
+    <div>
+      <%= label_tag "checkout_shipping_address_zipcode", "Zipcode" %>
+      <%= text_field_tag "checkout[shipping_address][zipcode]", @shipping_address[:zipcode] %>
+    </div>
+  </fieldset>
+
+  <%= f.submit "Place Order" %>
+<% end %>

@@ -1,0 +1,16 @@
+<h1>Your Basket</h1>
+
+<% if @basket %>
+  <ul>
+    <% @basket.items.each do |item| %>
+      <li>
+        <strong><%= item.product_name %></strong><br>
+        £<%= item.unit_price %> × <%= item.quantity %>
+      </li>
+    <% end %>
+  </ul>
+
+  <%= link_to "Proceed to Checkout", new_checkout_path(basket_id: @basket.id) %>
+<% else %>
+  <p>No basket found.</p>
+<% end %>
